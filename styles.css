@@ -39,8 +39,8 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid #62522e; outline-offset: 5px; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.05; }
-h2 { font-size: clamp(2.6rem, 6.6vw, 5.2rem); letter-spacing: -.06em; text-wrap: balance; }
-h3 { font-size: clamp(1.65rem, 4.35vw, 2.3rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(2.45rem, 6.2vw, 4.9rem); letter-spacing: -.06em; text-wrap: balance; }
+h3 { font-size: clamp(1.55rem, 4.1vw, 2.15rem); letter-spacing: -.045em; }
 .eyebrow { font-size: .73rem; font-weight: 650; letter-spacing: .22em; line-height: 1.55; text-transform: uppercase; }
 .ornament { display: block; color: var(--gold); font-size: 1.55rem; line-height: 1; }
 
@@ -81,7 +81,7 @@ h3 { font-size: clamp(1.65rem, 4.35vw, 2.3rem); letter-spacing: -.045em; }
 .cover-content { width: min(100%, 55rem); }
 .cover .eyebrow { color: #535742; margin: 0 0 1.1rem; }
 .cover .eyebrow span { color: var(--gold); margin-inline: .5em; letter-spacing: 0; }
-.cover h1 { font-size: clamp(2.85rem, 9.8vw, 7.1rem); letter-spacing: -.078em; text-wrap: balance; }
+.cover h1 { font-size: clamp(2.65rem, 9.1vw, 6.6rem); letter-spacing: -.078em; text-wrap: balance; }
 .cover h1 i, figcaption i, .footer i { margin-inline: .04em .09em; color: var(--olive); font-family: var(--script); font-style: normal; font-weight: 400; }
 .cover-note { margin: .9rem 0 clamp(2rem, 5vh, 3.1rem); color: var(--olive); font: 1.2rem var(--serif); letter-spacing: .16em; }
 .cover-footer { position: absolute; bottom: clamp(2.35rem, 5vh, 3.6rem); left: 0; right: 0; margin: 0; color: #4e533d; font: 1.5rem/1.2 var(--script); }
@@ -266,7 +266,7 @@ figcaption { display: grid; gap: .8rem; padding: 1.4rem clamp(1rem, 3.5vw, 2.5re
 figcaption:focus { outline: none; }
 figcaption time { display: block; color: #525841; font-size: .86rem; font-weight: 650; letter-spacing: .2em; }
 figcaption time::before { display: block; width: 2rem; height: 1px; margin: .15rem auto .85rem; background: var(--gold); content: ""; }
-figcaption > span { font: clamp(2.75rem, 6vw, 5.25rem)/1.06 var(--serif); letter-spacing: -.073em; text-wrap: balance; }
+figcaption > span { font: clamp(2.6rem, 5.6vw, 4.9rem)/1.06 var(--serif); letter-spacing: -.073em; text-wrap: balance; }
 figcaption small { color: var(--muted); font: clamp(1.55rem, 3vw, 2.1rem)/1.2 var(--script); }
 .invitation-entering .photo-card img { animation: reveal-photo 760ms cubic-bezier(.25,.55,.3,1) both; }
 .invitation-entering figcaption { animation: appear 620ms ease 210ms both; }
@@ -347,7 +347,7 @@ input[type="radio"] { accent-color: var(--olive); }
 .footer { padding: 2.7rem 1rem 3.15rem; text-align: center; background: #e8e8d7; color: var(--olive); }
 .footer .ornament { margin-bottom: .6rem; }
 .footer p { font: 1.55rem/1.3 var(--script); }
-.footer p > span { font: 2.25rem var(--serif); letter-spacing: -.068em; }
+.footer p > span { font: 2.1rem var(--serif); letter-spacing: -.068em; }
 
 .music-toggle {
   position: fixed;
