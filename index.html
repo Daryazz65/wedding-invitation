@@ -12,7 +12,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="preload" href="./assets/fonts/anticva.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="stylesheet" href="./styles.css?v=photo-reveal">
+  <link rel="stylesheet" href="./styles.css?v=guest-details">
   <script src="./invitation.js?v=photo-reveal" defer></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
         <span class="envelope" aria-hidden="true">
           <span class="envelope-back"></span>
           <span class="envelope-pocket">
-            <span class="letter"><time datetime="2027-07-22">22 июля 2027</time></span>
+            <span class="letter"><span>Приглашение на свадьбу</span></span>
           </span>
           <span class="envelope-folds"></span>
           <span class="envelope-flap"></span>
@@ -40,7 +40,7 @@
 
   <div id="invitation">
     <header class="navigation">
-      <a class="monogram" href="#our-photo" aria-label="В начало приглашения">К <i>и</i> Д</a>
+      <a class="monogram" href="#our-photo" aria-label="В начало приглашения">К <i>&amp;</i> Д</a>
       <nav aria-label="Разделы приглашения">
         <a href="#day">План дня</a>
         <a href="#details">Детали</a>
@@ -55,7 +55,7 @@
           </a>
           <figcaption tabindex="-1" id="photo-caption">
             <small>Кадр из нашей истории</small>
-            <span>Кристина и Даниил</span>
+            <span>Кристина <i>&amp;</i> Даниил</span>
             <time datetime="2027-07-22">22.07.2027</time>
           </figcaption>
         </figure>
@@ -105,7 +105,7 @@
             </div>
           </li>
           <li>
-            <span class="timeline-label">После церемонии</span>
+            <time class="timeline-label" datetime="2027-07-22T19:00+03:00">19:00</time>
             <div class="timeline-entry">
               <h3>Ресторан «Времена года»</h3>
               <p>Ужин, тосты и танцы. Из усадьбы поедем в ресторан на автобусе.</p>
@@ -113,7 +113,6 @@
             </div>
           </li>
           <li>
-            <span class="timeline-label">В конце вечера</span>
             <div class="timeline-entry">
               <h3>Дорога домой</h3>
               <p>Когда вечер подойдёт к концу, можете вызвать такси и отправиться домой в удобное для вас время.</p>
@@ -144,9 +143,12 @@
 
       <section class="section rules" aria-labelledby="rules-title">
         <div class="section-heading"><h2 id="rules-title">О чём просим</h2></div>
-        <details open>
+        <details>
           <summary>На свадьбе</summary>
-          <p>Пожалуйста, предупредите нас, если ваши планы изменятся. Во время важных моментов поставьте телефон на беззвучный режим.</p>
+          <ul>
+            <li>Пожалуйста, предупредите нас, если ваши планы изменятся.</li>
+            <li>Во время важных моментов поставьте телефон на беззвучный режим.</li>
+          </ul>
         </details>
         <details>
           <summary>В усадьбе</summary>
@@ -158,6 +160,7 @@
           </ul>
           <p>Пожалуйста, не оставляйте мусор и берегите сад и постройки.</p>
         </details>
+        <h3 class="rule-placeholder">В ресторане</h3>
       </section>
 
       <section class="section rsvp" id="rsvp">
@@ -166,8 +169,7 @@
           <h2>Анкета гостя</h2>
           <p>Расскажите, сможете ли вы быть с нами и что поставить для вас на стол.</p>
         </div>
-        <p class="preview-note" id="demo-notice">Версия для просмотра. Анкету можно попробовать, ответы никуда не отправляются.</p>
-        <form id="guest-form" aria-describedby="demo-notice">
+        <form id="guest-form">
           <label class="field">Как вас зовут?
             <input id="guest-name" type="text" autocomplete="off" maxlength="100" placeholder="Например, Анна Иванова" required>
           </label>
@@ -215,7 +217,7 @@
               </label>
             </div>
           </fieldset>
-          <button type="submit" class="primary-button">Проверить анкету</button>
+          <button type="submit" class="primary-button">Отправить</button>
           <p id="form-status" role="status" hidden></p>
         </form>
         <noscript><p>Для просмотра интерактивной анкеты включите JavaScript.</p></noscript>
