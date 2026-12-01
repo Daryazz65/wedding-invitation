@@ -20,6 +20,73 @@ const musicToggle = document.querySelector('#music-toggle');
 const musicLevel = .18;
 let musicContext;
 
+function setupGallery() {
+  const viewer = document.querySelector('#photo-viewer');
+  if (typeof viewer.showModal !== 'function') return;
+
+  const links = [...document.querySelectorAll('.gallery-link')];
+  const stage = viewer.querySelector('.gallery-stage');
+  const image = viewer.querySelector('img');
+  const count = viewer.querySelector('.gallery-count');
+  let current = 0;
+  let touchStart;
+  let transition;
+
+  function showPhoto(index, direction = 0) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    count.textContent = `Фото ${current + 1} из ${links.length}`;
+    transition?.cancel();
+    if (!reducedMotion.matches) {
+      transition = image.animate([
+        { opacity: .25, transform: `translateX(${direction * 18}px) scale(.99)` },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 300, easing: 'ease-out' });
+    }
+  }
+
+  function move(direction) {
+    showPhoto(current + direction, direction);
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.showModal();
+      showPhoto(index);
+    });
+  });
+
+  viewer.querySelector('.gallery-close').addEventListener('click', () => viewer.close());
+  viewer.querySelector('.gallery-previous').addEventListener('click', () => move(-1));
+  viewer.querySelector('.gallery-next').addEventListener('click', () => move(1));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    touchStart = { x: event.clientX, y: event.clientY };
+  });
+  stage.addEventListener('pointercancel', () => { touchStart = undefined; });
+  stage.addEventListener('pointerup', event => {
+    if (!touchStart || event.pointerType !== 'touch' || !event.isPrimary) return;
+    const offsetX = event.clientX - touchStart.x;
+    const offsetY = event.clientY - touchStart.y;
+    touchStart = undefined;
+    if (Math.abs(offsetX) > 40 && Math.abs(offsetX) > Math.abs(offsetY)) {
+      move(offsetX < 0 ? 1 : -1);
+    }
+  });
+}
+
 function syncMusicButton() {
   musicToggle.setAttribute('aria-pressed', String(!music.paused));
   musicToggle.title = music.paused ? 'Включить музыку' : 'Выключить музыку';
@@ -169,3 +236,4 @@ form.addEventListener('submit', event => {
 });
 
 updatePreferences();
+setupGallery();
