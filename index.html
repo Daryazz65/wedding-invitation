@@ -11,8 +11,8 @@
   <link rel="icon" href="data:,">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="preload" href="./assets/fonts/anticva.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=burgundy">
-  <script src="./invitation.js?v=dinastiya" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=invitation-details">
+  <script src="./invitation.js?v=invitation-details" defer></script>
 </head>
 <body>
   <section class="cover" id="cover" aria-labelledby="cover-title">
@@ -23,9 +23,12 @@
       <button class="open-invitation" id="open-invitation" type="button" aria-controls="invitation" aria-expanded="false">
         <span class="envelope" aria-hidden="true">
           <span class="envelope-back"></span>
-          <span class="letter"><span>Kristina &amp; Daniil</span><span>22 июля 2027</span></span>
+          <span class="envelope-pocket">
+            <span class="letter"><span>Kristina &amp; Daniil</span><span>22 июля 2027</span></span>
+          </span>
           <span class="envelope-folds"></span>
           <span class="envelope-flap"></span>
+          <span class="envelope-tag">Kristina &amp; Daniil</span>
           <span class="seal"><span>K<span class="seal-amp">&amp;</span>D</span></span>
         </span>
         <span class="open-label">Открыть приглашение</span>
@@ -51,33 +54,17 @@
             <img src="./assets/story-together.webp" srcset="./assets/story-together-small.webp 480w, ./assets/story-together.webp 959w" sizes="(max-width: 700px) min(100vw, 512px), (max-width: 1100px) 52vw, 500px" width="959" height="1280" alt="Кристина и Даниил на фоне зелёных гор" decoding="async">
           </a>
           <figcaption tabindex="-1" id="photo-caption">
-            <small>Пару кадров из нашей истории</small>
+            <small>Кадр из нашей истории</small>
             <span>Kristina <i>&amp;</i> Daniil</span>
             <time datetime="2027-07-22">22.07.2027</time>
           </figcaption>
         </figure>
-        <div class="photo-strip">
-          <a class="gallery-link" href="./assets/story-hand-in-hand.webp">
-            <img src="./assets/story-hand-in-hand-small.webp" width="360" height="480" alt="Рука в руке на тропе среди гор" loading="lazy" decoding="async">
-          </a>
-          <a class="gallery-link" href="./assets/story-mountain-view.webp">
-            <img src="./assets/story-mountain-view-small.webp" width="360" height="480" alt="Кристина оборачивается на фоне гор" loading="lazy" decoding="async">
-          </a>
-          <a class="gallery-link" href="./assets/story-ring.webp">
-            <img src="./assets/story-ring-small.webp" width="360" height="480" alt="Кольцо на руке на фоне зелёных склонов" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <dialog class="gallery-modal" id="photo-viewer" aria-label="Пару кадров из нашей истории">
+        <dialog class="gallery-modal" id="photo-viewer" aria-label="Кадр из нашей истории">
           <div class="gallery-view">
             <div class="gallery-toolbar">
-              <p class="gallery-count" aria-live="polite"></p>
               <button type="button" class="gallery-close" autofocus>Закрыть</button>
             </div>
             <div class="gallery-stage"><img alt="" draggable="false"></div>
-            <div class="gallery-toolbar gallery-navigation">
-              <button type="button" class="gallery-previous">Предыдущее фото</button>
-              <button type="button" class="gallery-next">Следующее фото</button>
-            </div>
           </div>
         </dialog>
       </section>
@@ -133,7 +120,7 @@
             <span class="timeline-label">В конце вечера</span>
             <div class="timeline-entry">
               <h3>Дорога домой</h3>
-              <p>Когда вечер подойдёт к концу, можно будет вызвать такси и отправиться домой в удобное для вас время.</p>
+              <p>Когда вечер подойдёт к концу, можете вызвать такси и отправиться домой в удобное для вас время.</p>
             </div>
           </li>
         </ol>
@@ -209,16 +196,28 @@
                   <option value="no-preference">Без предпочтений</option>
                 </select>
               </label>
-              <label class="field" id="wine-field" hidden>Какое вино?
+              <label class="field" data-drinks="white red rose" hidden>Какое вино?
                 <select id="wine-style" disabled>
                   <option value="">Выберите вариант</option>
                   <option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option><option>Без предпочтений</option>
                 </select>
               </label>
+              <label class="field" data-drinks="sparkling" hidden>Какое игристое?
+                <select id="sparkling-style" disabled>
+                  <option value="">Выберите вариант</option>
+                  <option>Экстра-брют</option>
+                  <option>Брют</option>
+                  <option>Сухое</option>
+                  <option>Полусухое</option>
+                  <option>Полусладкое</option>
+                  <option>Сладкое</option>
+                  <option>Без предпочтений</option>
+                </select>
+              </label>
+              <label class="field" data-drinks="soft" hidden>Какой безалкогольный напиток?
+                <input id="soft-drink" type="text" maxlength="120" placeholder="Например, лимонад или сок" disabled>
+              </label>
             </div>
-            <label class="field">Пожелания по меню <small>необязательно</small>
-              <input type="text" maxlength="200" placeholder="Например, нужно вегетарианское блюдо">
-            </label>
           </fieldset>
           <button type="submit" class="primary-button">Проверить анкету</button>
           <p id="form-status" role="status" hidden></p>
@@ -228,7 +227,7 @@
     </main>
     <footer class="footer">
       <span class="ornament" aria-hidden="true">✦</span>
-      <p>С любовью,<br><span>Kristina <i>&amp;</i> Daniil</span></p>
+      <p>С любовью,<br><span>Kristina &amp; Daniil</span></p>
     </footer>
   </div>
   <audio id="background-music" src="./assets/dinastiya.mp3" preload="none" loop></audio>

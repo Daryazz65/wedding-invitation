@@ -9,10 +9,13 @@ const form = document.querySelector('#guest-form');
 const nameField = document.querySelector('#guest-name');
 const preferences = document.querySelector('#guest-preferences');
 const drink = document.querySelector('#drink');
-const wineField = document.querySelector('#wine-field');
-const wineStyle = document.querySelector('#wine-style');
+const softDrink = document.querySelector('#soft-drink');
+const drinkDetails = [...preferences.querySelectorAll('[data-drinks]')].map(label => ({
+  label,
+  control: label.querySelector('input, select'),
+  choices: label.dataset.drinks.split(' '),
+}));
 const status = document.querySelector('#form-status');
-const wineOptions = new Set(['white', 'red', 'rose', 'sparkling']);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const countdown = document.querySelector('#countdown');
 const music = document.querySelector('#background-music');
@@ -25,66 +28,18 @@ function setupGallery() {
   const viewer = document.querySelector('#photo-viewer');
   if (typeof viewer.showModal !== 'function') return;
 
-  const links = [...document.querySelectorAll('.gallery-link')];
-  const stage = viewer.querySelector('.gallery-stage');
+  const link = document.querySelector('.gallery-link');
   const image = viewer.querySelector('img');
-  const count = viewer.querySelector('.gallery-count');
-  let current = 0;
-  let touchStart;
-  let transition;
-
-  function showPhoto(index, direction = 0) {
-    current = (index + links.length) % links.length;
-    const link = links[current];
-    image.alt = link.querySelector('img').alt;
+  image.alt = link.querySelector('img').alt;
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     image.src = link.href;
-    count.textContent = `Фото ${current + 1} из ${links.length}`;
-    transition?.cancel();
-    if (!reducedMotion.matches) {
-      transition = image.animate([
-        { opacity: .25, transform: `translateX(${direction * 18}px) scale(.99)` },
-        { opacity: 1, transform: 'none' },
-      ], { duration: 300, easing: 'ease-out' });
-    }
-  }
-
-  function move(direction) {
-    showPhoto(current + direction, direction);
-  }
-
-  links.forEach((link, index) => {
-    link.addEventListener('click', event => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      viewer.showModal();
-      showPhoto(index);
-    });
+    viewer.showModal();
   });
-
   viewer.querySelector('.gallery-close').addEventListener('click', () => viewer.close());
-  viewer.querySelector('.gallery-previous').addEventListener('click', () => move(-1));
-  viewer.querySelector('.gallery-next').addEventListener('click', () => move(1));
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
-  });
-  viewer.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    move(event.key === 'ArrowLeft' ? -1 : 1);
-  });
-  stage.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' || !event.isPrimary) return;
-    touchStart = { x: event.clientX, y: event.clientY };
-  });
-  stage.addEventListener('pointercancel', () => { touchStart = undefined; });
-  stage.addEventListener('pointerup', event => {
-    if (!touchStart || event.pointerType !== 'touch' || !event.isPrimary) return;
-    const offsetX = event.clientX - touchStart.x;
-    const offsetY = event.clientY - touchStart.y;
-    touchStart = undefined;
-    if (Math.abs(offsetX) > 40 && Math.abs(offsetX) > Math.abs(offsetY)) {
-      move(offsetX < 0 ? 1 : -1);
-    }
   });
 }
 
@@ -193,12 +148,14 @@ async function openInvitation() {
 
 function updatePreferences() {
   const attends = form.querySelector('input[name="attendance"]:checked')?.value === 'yes';
-  const choseWine = attends && wineOptions.has(drink.value);
   preferences.hidden = !attends;
   preferences.disabled = !attends;
-  wineField.hidden = !choseWine;
-  wineStyle.disabled = !choseWine;
-  wineStyle.required = choseWine;
+  for (const { label, control, choices } of drinkDetails) {
+    const show = attends && choices.includes(drink.value);
+    label.hidden = !show;
+    control.disabled = !show;
+    control.required = show;
+  }
 }
 
 function clearStatus() {
@@ -235,6 +192,7 @@ playMusic();
 form.addEventListener('change', updatePreferences);
 form.addEventListener('input', () => {
   nameField.setCustomValidity('');
+  softDrink.setCustomValidity('');
   clearStatus();
 });
 form.addEventListener('submit', event => {
@@ -242,6 +200,11 @@ form.addEventListener('submit', event => {
   if (!nameField.value.trim()) {
     nameField.setCustomValidity('Пожалуйста, напишите имя.');
     nameField.reportValidity();
+    return;
+  }
+  if (!softDrink.disabled && !softDrink.value.trim()) {
+    softDrink.setCustomValidity('Пожалуйста, напишите, какой напиток предпочитаете.');
+    softDrink.reportValidity();
     return;
   }
   status.textContent = 'Анкета заполнена. Это тестовый просмотр, ответ не сохранён.';
