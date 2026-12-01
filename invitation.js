@@ -14,6 +14,41 @@ const wineStyle = document.querySelector('#wine-style');
 const status = document.querySelector('#form-status');
 const wineOptions = new Set(['white', 'red', 'rose', 'sparkling']);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const countdown = document.querySelector('#countdown');
+
+function startCountdown() {
+  const weddingStart = Date.parse(document.querySelector('.wedding-date time').dateTime);
+  const heading = countdown.querySelector('h3');
+  const digits = countdown.querySelector('.countdown-digits');
+  const complete = countdown.querySelector('.countdown-complete');
+  const units = ['days', 'hours', 'minutes', 'seconds'].map(unit => countdown.querySelector(`#countdown-${unit}`));
+  let tick;
+
+  function update() {
+    window.clearTimeout(tick);
+    const remaining = weddingStart - Date.now();
+    if (remaining <= 0) {
+      heading.hidden = true;
+      digits.hidden = true;
+      complete.hidden = false;
+      document.removeEventListener('visibilitychange', update);
+      return;
+    }
+
+    const seconds = Math.ceil(remaining / 1000);
+    const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+    units.forEach((unit, index) => {
+      const value = String(values[index]).padStart(2, '0');
+      if (unit.textContent !== value) unit.textContent = value;
+    });
+
+    if (!document.hidden) tick = window.setTimeout(update, remaining % 1000 || 1000);
+  }
+
+  countdown.hidden = false;
+  document.addEventListener('visibilitychange', update);
+  update();
+}
 
 function watchSections() {
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
@@ -51,6 +86,7 @@ async function openInvitation() {
   window.scrollTo({ top: 0, behavior: 'instant' });
   caption.focus({ preventScroll: true });
   watchSections();
+  startCountdown();
 }
 
 function updatePreferences() {
@@ -73,6 +109,7 @@ if (!location.hash || location.hash === '#cover') {
 } else {
   cover.hidden = true;
   watchSections();
+  startCountdown();
 }
 
 openButton.addEventListener('click', openInvitation);

@@ -213,6 +213,20 @@ figcaption small { color: var(--muted); font: italic clamp(1rem, 2vw, 1.2rem) va
 .intro h2, .section-heading h2 { margin-bottom: 1.2rem; }
 .intro > p { max-width: 33rem; margin-inline: auto; }
 .wedding-date { color: var(--olive); font: italic 1.48rem var(--serif); }
+.countdown {
+  width: min(100%, 29rem);
+  margin: 1.85rem auto 1.25rem;
+  padding: 1.05rem clamp(.35rem, 3vw, 1.2rem) 1.15rem;
+  border-block: 1px solid var(--rule);
+  background: #e9e9d880;
+}
+.countdown h3 { margin-bottom: .95rem; color: var(--olive); font: italic clamp(1.25rem, 4vw, 1.65rem) var(--serif); }
+.countdown-digits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.countdown-unit { display: grid; gap: .34rem; }
+.countdown-unit + .countdown-unit { border-left: 1px solid var(--rule); }
+.countdown-unit span { font: clamp(1.7rem, 5.7vw, 2.85rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.countdown-unit small { color: var(--muted); font-size: .79rem; }
+.countdown-complete { color: var(--olive); }
 .text-link { display: inline-block; color: var(--olive); font-size: .92rem; font-weight: 650; text-underline-offset: .28rem; }
 .section-heading { text-align: center; margin-bottom: clamp(1.65rem, 5vw, 2.9rem); }
 .section-heading .eyebrow { color: var(--olive); margin-bottom: .95rem; }

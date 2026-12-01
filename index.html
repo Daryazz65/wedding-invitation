@@ -10,8 +10,8 @@
   <title>Kristina &amp; Daria | Свадебное приглашение</title>
   <link rel="icon" href="data:,">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./invitation.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=countdown">
+  <script src="./invitation.js?v=countdown" defer></script>
 </head>
 <body>
   <section class="cover" id="cover" aria-labelledby="cover-title">
@@ -60,7 +60,17 @@
         <span class="ornament" aria-hidden="true">✦</span>
         <h2>Дорогие наши!</h2>
         <p>Мы хотим разделить с вами наш свадебный день. Будем рады увидеть рядом тех, с кем хочется смеяться, обниматься и танцевать до самого вечера.</p>
-        <p class="wedding-date"><time datetime="2027-07-22">22 июля 2027</time></p>
+        <p class="wedding-date"><time datetime="2027-07-22T14:30+03:00">22 июля 2027 · 14:30 мск</time></p>
+        <div class="countdown" id="countdown" hidden>
+          <h3 id="countdown-label">До сбора гостей</h3>
+          <div class="countdown-digits" role="timer" aria-labelledby="countdown-label" aria-live="off">
+            <div class="countdown-unit"><span id="countdown-days">00</span><small>Дни</small></div>
+            <div class="countdown-unit"><span id="countdown-hours">00</span><small>Часы</small></div>
+            <div class="countdown-unit"><span id="countdown-minutes">00</span><small>Минуты</small></div>
+            <div class="countdown-unit"><span id="countdown-seconds">00</span><small>Секунды</small></div>
+          </div>
+          <p class="countdown-complete" role="status" hidden>Время сбора гостей наступило!</p>
+        </div>
         <a class="text-link" href="#rsvp">Перейти к анкете гостя</a>
       </section>
 
