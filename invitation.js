@@ -15,6 +15,33 @@ const status = document.querySelector('#form-status');
 const wineOptions = new Set(['white', 'red', 'rose', 'sparkling']);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const countdown = document.querySelector('#countdown');
+const music = document.querySelector('#background-music');
+const musicToggle = document.querySelector('#music-toggle');
+const musicLevel = .18;
+let musicContext;
+
+function syncMusicButton() {
+  musicToggle.setAttribute('aria-pressed', String(!music.paused));
+  musicToggle.title = music.paused ? 'Включить музыку' : 'Выключить музыку';
+}
+
+function playMusic() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!musicContext && AudioContext) {
+    try {
+      musicContext = new AudioContext();
+      const gain = musicContext.createGain();
+      gain.gain.value = musicLevel;
+      musicContext.createMediaElementSource(music).connect(gain).connect(musicContext.destination);
+    } catch {
+      music.volume = musicLevel;
+    }
+  } else if (!musicContext) {
+    music.volume = musicLevel;
+  }
+  musicContext?.resume().catch(() => {});
+  music.play().catch(syncMusicButton);
+}
 
 function startCountdown() {
   const weddingStart = Date.parse(document.querySelector('.wedding-date time').dateTime);
@@ -74,6 +101,7 @@ async function openInvitation() {
   if (cover.classList.contains('opening')) return;
   openButton.setAttribute('aria-expanded', 'true');
   cover.classList.add('opening');
+  playMusic();
 
   if (!reducedMotion.matches) {
     const exitAnimation = cover.getAnimations().find(animation => animation.animationName === 'cover-exit');
@@ -113,6 +141,16 @@ if (!location.hash || location.hash === '#cover') {
 }
 
 openButton.addEventListener('click', openInvitation);
+musicToggle.hidden = false;
+musicToggle.addEventListener('click', () => {
+  if (music.paused) playMusic();
+  else music.pause();
+});
+music.addEventListener('play', syncMusicButton);
+music.addEventListener('pause', syncMusicButton);
+music.addEventListener('error', () => {
+  musicToggle.hidden = true;
+});
 
 form.addEventListener('change', updatePreferences);
 form.addEventListener('input', () => {

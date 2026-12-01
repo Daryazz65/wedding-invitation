@@ -282,6 +282,27 @@ input[type="radio"] { accent-color: var(--olive); }
 .footer p { font: italic 1.05rem/1.45 var(--serif); }
 .footer p > span { font: 2rem var(--serif); letter-spacing: -.06em; }
 
+.music-toggle {
+  position: fixed;
+  right: max(.8rem, env(safe-area-inset-right));
+  bottom: max(.8rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #83866a;
+  border-radius: 50%;
+  background: #f7f5eb;
+  color: #4b5437;
+  box-shadow: 0 2px 9px #312f2426;
+  font: 1.5rem/1 var(--serif);
+  transition: background-color 200ms, color 200ms, transform 200ms;
+}
+.music-toggle:hover { transform: translateY(-2px); }
+.music-toggle[aria-pressed="true"] { background: var(--olive); color: #fffdf3; }
+
 @media (max-width: 700px) {
   .photo-card { display: block; max-width: 32rem; padding: 0; }
   .photo-card img { aspect-ratio: 4 / 4.25; }
