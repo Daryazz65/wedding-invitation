@@ -18,6 +18,19 @@ const drinkDetails = [...preferences.querySelectorAll('[data-drinks]')].map(labe
   choices: label.dataset.drinks.split(' '),
 }));
 const status = document.querySelector('#form-status');
+const submitButton = form.querySelector('button[type="submit"]');
+const retryRsvp = document.querySelector('#rsvp-retry');
+const rsvpSettings = globalThis.weddingRsvp;
+const rsvpApi = createWeddingApi(rsvpSettings);
+const inviteCode = readInvitationCode();
+const rsvpMessages = {
+  ready: '',
+  accepted: 'Спасибо! Ваш ответ сохранён.',
+  already_answered: 'Ответ по этой ссылке уже получен.',
+  invalid_link: 'Эта ссылка не действует. Попросите организатора прислать персональную ссылку.',
+  closed: 'Приём ответов завершён.',
+  invalid_answer: 'Проверьте заполнение анкеты и попробуйте ещё раз.',
+};
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const countdown = document.querySelector('#countdown');
 const music = document.querySelector('#background-music');
@@ -225,6 +238,50 @@ function clearStatus() {
   status.hidden = true;
 }
 
+function readInvitationCode() {
+  const storageKey = `wedding-invitation:${location.pathname}`;
+  if (!location.hash.startsWith('#invite=')) {
+    try { return sessionStorage.getItem(storageKey); } catch { return null; }
+  }
+  const code = location.hash.slice('#invite='.length);
+  const valid = /^[0-9a-f]{64}$/.test(code);
+  try {
+    if (valid) sessionStorage.setItem(storageKey, code);
+    else sessionStorage.removeItem(storageKey);
+  } catch {
+    // The current page can use the code even if storage is unavailable.
+  }
+  history.replaceState(null, '', location.pathname + location.search);
+  return valid ? code : '';
+}
+
+function showRsvpMessage(message) {
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+async function checkRsvp() {
+  retryRsvp.hidden = true;
+  if (!rsvpApi) return;
+  form.hidden = true;
+  if (!inviteCode) {
+    showRsvpMessage(inviteCode === ''
+      ? rsvpMessages.invalid_link
+      : 'Откройте персональную ссылку из приглашения, чтобы отправить ответ.');
+    return;
+  }
+  showRsvpMessage('Проверяем приглашение…');
+  try {
+    const result = await rsvpApi.rpc('wedding_invitation_status', { p_code: inviteCode });
+    if (!Object.hasOwn(rsvpMessages, result)) throw new Error('Unexpected invitation status');
+    form.hidden = result !== 'ready';
+    showRsvpMessage(rsvpMessages[result]);
+  } catch {
+    showRsvpMessage('Сервис пока недоступен. Попробуйте проверить ссылку ещё раз.');
+    retryRsvp.hidden = false;
+  }
+}
+
 root.classList.remove('no-js');
 if (!location.hash || location.hash === '#cover') {
   invitation.hidden = true;
@@ -260,8 +317,9 @@ form.addEventListener('input', () => {
   softDrink.setCustomValidity('');
   clearStatus();
 });
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (submitButton.disabled) return;
   if (!nameField.value.trim()) {
     nameField.setCustomValidity('Пожалуйста, напишите имя.');
     nameField.reportValidity();
@@ -272,9 +330,41 @@ form.addEventListener('submit', event => {
     softDrink.reportValidity();
     return;
   }
-  status.textContent = 'Анкета заполнена. Это тестовый просмотр, ответ не сохранён.';
-  status.hidden = false;
+  if (!rsvpApi) {
+    showRsvpMessage('Анкета заполнена. Это тестовый просмотр, ответ не сохранён.');
+    return;
+  }
+  if (!inviteCode || form.hidden) return;
+
+  const attending = form.querySelector('input[name="attendance"]:checked').value === 'yes';
+  const detail = drinkDetails.find(({control}) => !control.disabled)?.control.value.trim();
+  submitButton.disabled = true;
+  showRsvpMessage('Отправляем ответ…');
+  try {
+    const result = await rsvpApi.rpc('wedding_submit_response', {
+      p_code: inviteCode,
+      p_guest_name: nameField.value.trim(),
+      p_attending: attending,
+      p_drink: attending ? drink.value : null,
+      p_drink_detail: attending ? detail || null : null,
+    });
+    if (!Object.hasOwn(rsvpMessages,result) || result === 'ready') throw new Error('Unexpected response');
+    if (result !== 'invalid_answer') form.hidden = true;
+    showRsvpMessage(rsvpMessages[result]);
+  } catch {
+    showRsvpMessage('Получить подтверждение не удалось. Попробуйте отправить ответ ещё раз.');
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
+const organizerLink = document.querySelector('#organizer-link');
+if (rsvpSettings?.organizerUrl && /^https:\/\/[a-z0-9.-]+\/?$/.test(rsvpSettings.organizerUrl)
+    && new URL(rsvpSettings.organizerUrl).origin !== location.origin) {
+  organizerLink.href = rsvpSettings.organizerUrl;
+  organizerLink.hidden = false;
+}
+retryRsvp.addEventListener('click', checkRsvp);
 updatePreferences();
+checkRsvp();
 setupGallery();

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://sdpjcmckaysrekpgmeix.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Кабинет организатора</title>
+  <link rel="stylesheet" href="./organizer.css">
+  <script src="./rsvp-config.js" defer></script>
+  <script src="./wedding-api.js" defer></script>
+  <script src="./organizer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Кристина и Даниил · 22.07.2027</p>
+      <h1>Кабинет организатора</h1>
+    </header>
+    <p id="organizer-status" role="status">Кабинет пока не подключён.</p>
+    <form class="card" id="login" hidden>
+      <label>Электронная почта <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+      <label>Пароль <input type="password" name="password" autocomplete="current-password" maxlength="256" required></label>
+      <button>Войти</button>
+    </form>
+
+    <div id="dashboard" hidden>
+      <div class="actions">
+        <button id="refresh" type="button">Обновить ответы</button>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+      <section class="card">
+        <h2>Подтверждения</h2>
+        <dl class="totals">
+          <div><dt>Придут</dt><dd id="total-yes">0</dd></div>
+          <div><dt>Не смогут</dt><dd id="total-no">0</dd></div>
+          <div><dt>Ждём ответ</dt><dd id="total-pending">0</dd></div>
+        </dl>
+        <h3>Напитки</h3>
+        <p id="no-drinks">Выборы появятся после ответов гостей.</p>
+        <ul id="drink-totals"></ul>
+      </section>
+      <section class="card">
+        <h2>Персональные ссылки</h2>
+        <form id="create-invitations">
+          <label>Имена гостей, по одному на строку
+            <textarea name="guests" rows="4" maxlength="10100" required></textarea>
+          </label>
+          <button>Создать ссылки</button>
+        </form>
+        <div id="new-links" hidden>
+          <p>Скопируйте ссылки для гостей.</p>
+          <textarea id="new-links-text" rows="4" readonly aria-label="Готовые ссылки"></textarea>
+          <button type="button" id="copy-links">Скопировать</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Гости и ответы</h2>
+        <p id="no-guests">Приглашений пока нет.</p>
+        <div class="table-wrap">
+          <table id="guest-table" hidden>
+            <thead><tr><th scope="col">Гость</th><th scope="col">Ответ</th><th scope="col">Напиток</th><th scope="col">Ссылка</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -9,11 +9,13 @@
   <meta name="theme-color" content="#292524">
   <title>Кристина и Даниил | Свадебное приглашение</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://sdpjcmckaysrekpgmeix.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="preload" href="./assets/fonts/anticva.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="stylesheet" href="./styles.css?v=guest-details">
-  <script src="./invitation.js?v=photo-reveal" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=rsvp">
+  <script src="./rsvp-config.js?v=rsvp" defer></script>
+  <script src="./wedding-api.js?v=rsvp" defer></script>
+  <script src="./invitation.js?v=rsvp" defer></script>
 </head>
 <body>
   <section class="cover" id="cover" aria-labelledby="cover-title">
@@ -197,19 +199,19 @@
               <label class="field" data-drinks="white red rose" hidden>Какое вино?
                 <select id="wine-style" disabled>
                   <option value="">Выберите вариант</option>
-                  <option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option><option>Без предпочтений</option>
+                  <option value="dry">Сухое</option><option value="semi-dry">Полусухое</option><option value="semi-sweet">Полусладкое</option><option value="sweet">Сладкое</option><option value="no-preference">Без предпочтений</option>
                 </select>
               </label>
               <label class="field" data-drinks="sparkling" hidden>Какое игристое?
                 <select id="sparkling-style" disabled>
                   <option value="">Выберите вариант</option>
-                  <option>Экстра-брют</option>
-                  <option>Брют</option>
-                  <option>Сухое</option>
-                  <option>Полусухое</option>
-                  <option>Полусладкое</option>
-                  <option>Сладкое</option>
-                  <option>Без предпочтений</option>
+                  <option value="extra-brut">Экстра-брют</option>
+                  <option value="brut">Брют</option>
+                  <option value="dry">Сухое</option>
+                  <option value="semi-dry">Полусухое</option>
+                  <option value="semi-sweet">Полусладкое</option>
+                  <option value="sweet">Сладкое</option>
+                  <option value="no-preference">Без предпочтений</option>
                 </select>
               </label>
               <label class="field" data-drinks="soft" hidden>Какой безалкогольный напиток?
@@ -218,14 +220,16 @@
             </div>
           </fieldset>
           <button type="submit" class="primary-button">Отправить</button>
-          <p id="form-status" role="status" hidden></p>
         </form>
+        <p id="form-status" role="status" hidden></p>
+        <button type="button" class="recheck-button" id="rsvp-retry" hidden>Проверить ссылку ещё раз</button>
         <noscript><p>Для просмотра интерактивной анкеты включите JavaScript.</p></noscript>
       </section>
     </main>
     <footer class="footer">
       <span class="ornament" aria-hidden="true">✦</span>
       <p>С любовью,<br><span>Кристина и Даниил</span></p>
+      <a class="organizer-link" id="organizer-link" rel="noreferrer" hidden>Войти как организатор</a>
     </footer>
   </div>
   <div class="scene-cut" aria-hidden="true" hidden><span class="scene-panel"></span></div>
