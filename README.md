@@ -1,4 +1,4 @@
-# Kristina & Daria
+# Kristina & Daniil
 
 Статический предпросмотр свадебного приглашения. Точка входа — `index.html`. GitHub Pages публикует корень ветки `main`.
 
