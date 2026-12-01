@@ -13,13 +13,44 @@ const wineField = document.querySelector('#wine-field');
 const wineStyle = document.querySelector('#wine-style');
 const status = document.querySelector('#form-status');
 const wineOptions = new Set(['white', 'red', 'rose', 'sparkling']);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-function openInvitation() {
+function watchSections() {
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      currentObserver.unobserve(entry.target);
+      if (reducedMotion.matches || entry.boundingClientRect.top < window.innerHeight * .42) continue;
+      entry.target.animate([
+        { opacity: .15, transform: 'translateY(17px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ], { duration: 540, easing: 'cubic-bezier(.22,.65,.3,1)' });
+    }
+  }, { rootMargin: '0px 0px -7% 0px' });
+
+  for (const element of invitation.querySelectorAll('.section-heading, .timeline li, .detail-grid article')) {
+    observer.observe(element);
+  }
+}
+
+async function openInvitation() {
+  if (cover.classList.contains('opening')) return;
   openButton.setAttribute('aria-expanded', 'true');
+  cover.classList.add('opening');
+
+  if (!reducedMotion.matches) {
+    const exitAnimation = cover.getAnimations().find(animation => animation.animationName === 'cover-exit');
+    await exitAnimation?.finished.catch(() => {});
+    invitation.classList.add('invitation-entering');
+  }
+
   cover.hidden = true;
   invitation.hidden = false;
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
   caption.focus({ preventScroll: true });
+  watchSections();
 }
 
 function updatePreferences() {
@@ -41,18 +72,10 @@ if (!location.hash || location.hash === '#cover') {
   invitation.hidden = true;
 } else {
   cover.hidden = true;
+  watchSections();
 }
 
-openButton.addEventListener('click', () => {
-  if (cover.classList.contains('opening')) return;
-  cover.classList.add('opening');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) {
-    openInvitation();
-  } else {
-    window.setTimeout(openInvitation, 660);
-  }
-});
+openButton.addEventListener('click', openInvitation);
 
 form.addEventListener('change', updatePreferences);
 form.addEventListener('input', () => {
