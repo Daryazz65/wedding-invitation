@@ -11,6 +11,7 @@ for (const [source,filename] of [
   ['organizer/index.html','index.html'],
   ['organizer/organizer.css','organizer.css'],
   ['organizer/organizer.js','organizer.js'],
+  ['organizer/_headers','_headers'],
   ['rsvp-config.js','rsvp-config.js'],
   ['wedding-api.js','wedding-api.js'],
 ]) {
