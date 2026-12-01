@@ -257,7 +257,9 @@ figcaption small { color: var(--muted); font: italic clamp(1rem, 2vw, 1.2rem) va
 .rules summary::after { position: absolute; right: .35rem; content: "+"; color: var(--olive); }
 .rules details[open] summary::after { content: "−"; }
 .rules details p { padding: .1rem .2rem 1rem; max-width: 39rem; }
-.rules details[open] p { animation: appear 280ms ease both; }
+.rules details ul { max-width: 39rem; margin: .1rem 0 .8rem; padding: 0 .2rem 0 1.4rem; }
+.rules details li + li { margin-top: .35rem; }
+.rules details[open] :is(p, ul) { animation: appear 280ms ease both; }
 
 .rsvp { width: min(100% - 2.5rem, 39rem); border: 0; }
 .preview-note { padding: .7rem .9rem; color: #52553e; border: 1px solid #d7d1bc; background: #efeddf; font-size: .88rem; }
