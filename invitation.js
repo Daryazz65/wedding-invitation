@@ -17,7 +17,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const countdown = document.querySelector('#countdown');
 const music = document.querySelector('#background-music');
 const musicToggle = document.querySelector('#music-toggle');
-const musicLevel = .18;
+const musicLevel = .30;
 let musicContext;
 let musicEnabled = true;
 
