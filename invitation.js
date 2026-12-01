@@ -31,20 +31,54 @@ function setupGallery() {
   if (typeof viewer.showModal !== 'function') return;
 
   const link = document.querySelector('.gallery-link');
+  const thumbnail = link.querySelector('img');
   const image = viewer.querySelector('img');
-  image.alt = link.querySelector('img').alt;
+  let pendingPhoto;
+  image.alt = thumbnail.alt;
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const source = link.getBoundingClientRect();
     image.classList.remove('photo-ready');
     image.src = link.href;
     viewer.showModal();
-    image.decode().catch(() => {}).then(() => image.classList.add('photo-ready'));
+    const decoded = image.decode().catch(() => {});
+    pendingPhoto = decoded;
+    decoded.then(() => {
+      if (!viewer.open || pendingPhoto !== decoded) return;
+      image.classList.add('photo-ready');
+      if (!reducedMotion.matches && image.naturalWidth && typeof image.animate === 'function') {
+        revealGalleryPhoto(image, source, thumbnail);
+      }
+    });
   });
   viewer.querySelector('.gallery-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
+}
+
+function revealGalleryPhoto(image, source, thumbnail) {
+  const finalFrame = image.getBoundingClientRect();
+  const scale = Math.max(source.width / finalFrame.width, source.height / finalFrame.height);
+  const width = finalFrame.width * scale;
+  const height = finalFrame.height * scale;
+  const [, verticalPosition] = getComputedStyle(thumbnail).objectPosition.split(' ');
+  const cropAlign = Number.parseFloat(verticalPosition) / 100 || 0;
+  const cropSide = (width - source.width) / 2;
+  const cropTop = (height - source.height) * cropAlign;
+  const cropBottom = height - source.height - cropTop;
+  const x = source.left + source.width / 2 - finalFrame.left - finalFrame.width / 2;
+  const y = source.top - cropTop - finalFrame.top + (height - finalFrame.height) / 2;
+
+  image.animate([
+    {
+      transform: `translate(${x}px, ${y}px) scale(${scale})`,
+      clipPath: `inset(${cropTop / height * 100}% ${cropSide / width * 100}% ${cropBottom / height * 100}% round .5rem)`,
+      opacity: .8,
+    },
+    { transform: 'none', clipPath: 'inset(0 round 0)', opacity: 1 },
+  ], { duration: 620, easing: 'cubic-bezier(.21,.7,.25,1)' });
 }
 
 function isMusicPlaying() {

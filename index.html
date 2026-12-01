@@ -7,19 +7,19 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Свадебное приглашение Кристины и Даниила на 22 июля 2027 года.">
   <meta name="theme-color" content="#292524">
-  <title>Kristina &amp; Daniil | Свадебное приглашение</title>
+  <title>Кристина и Даниил | Свадебное приглашение</title>
   <link rel="icon" href="data:,">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="preload" href="./assets/fonts/anticva.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="stylesheet" href="./styles.css?v=scene-cuts">
-  <script src="./invitation.js?v=scene-cuts" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=photo-reveal">
+  <script src="./invitation.js?v=photo-reveal" defer></script>
 </head>
 <body>
   <section class="cover" id="cover" aria-labelledby="cover-title">
     <div class="cover-content">
       <p class="eyebrow"><span aria-hidden="true">✦</span> Свадебное приглашение <span aria-hidden="true">✦</span></p>
-      <h1 id="cover-title">Kristina <i>&amp;</i> Daniil</h1>
+      <h1 id="cover-title">Кристина и Даниил</h1>
       <p class="cover-note"><time datetime="2027-07-22">22.07.2027</time></p>
       <button class="open-invitation" id="open-invitation" type="button" aria-controls="invitation" aria-expanded="false">
         <span class="envelope" aria-hidden="true">
@@ -40,7 +40,7 @@
 
   <div id="invitation">
     <header class="navigation">
-      <a class="monogram" href="#our-photo" aria-label="В начало приглашения">K <i>&amp;</i> D</a>
+      <a class="monogram" href="#our-photo" aria-label="В начало приглашения">К <i>и</i> Д</a>
       <nav aria-label="Разделы приглашения">
         <a href="#day">План дня</a>
         <a href="#details">Детали</a>
@@ -55,17 +55,13 @@
           </a>
           <figcaption tabindex="-1" id="photo-caption">
             <small>Кадр из нашей истории</small>
-            <span>Kristina <i>&amp;</i> Daniil</span>
+            <span>Кристина и Даниил</span>
             <time datetime="2027-07-22">22.07.2027</time>
           </figcaption>
         </figure>
         <dialog class="gallery-modal" id="photo-viewer" aria-label="Кадр из нашей истории">
-          <div class="gallery-view">
-            <div class="gallery-toolbar">
-              <button type="button" class="gallery-close" autofocus>Закрыть</button>
-            </div>
-            <div class="gallery-stage"><img alt="" draggable="false"></div>
-          </div>
+          <img class="gallery-image" alt="" draggable="false">
+          <button type="button" class="gallery-close" aria-label="Закрыть фото" autofocus><span aria-hidden="true">×</span></button>
         </dialog>
       </section>
 
@@ -227,7 +223,7 @@
     </main>
     <footer class="footer">
       <span class="ornament" aria-hidden="true">✦</span>
-      <p>С любовью,<br><span>Kristina &amp; Daniil</span></p>
+      <p>С любовью,<br><span>Кристина и Даниил</span></p>
     </footer>
   </div>
   <div class="scene-cut" aria-hidden="true" hidden><span class="scene-panel"></span></div>
