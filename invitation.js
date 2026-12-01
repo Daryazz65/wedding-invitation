@@ -19,6 +19,7 @@ const music = document.querySelector('#background-music');
 const musicToggle = document.querySelector('#music-toggle');
 const musicLevel = .18;
 let musicContext;
+let musicEnabled = true;
 
 function setupGallery() {
   const viewer = document.querySelector('#photo-viewer');
@@ -87,19 +88,26 @@ function setupGallery() {
   });
 }
 
+function isMusicPlaying() {
+  return !music.paused && (!musicContext || musicContext.state === 'running');
+}
+
 function syncMusicButton() {
-  musicToggle.setAttribute('aria-pressed', String(!music.paused));
-  musicToggle.title = music.paused ? 'Включить музыку' : 'Выключить музыку';
+  const playing = isMusicPlaying();
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.title = playing ? 'Выключить музыку' : 'Включить музыку';
 }
 
 function playMusic() {
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!musicContext && AudioContext) {
     try {
-      musicContext = new AudioContext();
-      const gain = musicContext.createGain();
+      const context = new AudioContext();
+      const gain = context.createGain();
       gain.gain.value = musicLevel;
-      musicContext.createMediaElementSource(music).connect(gain).connect(musicContext.destination);
+      context.createMediaElementSource(music).connect(gain).connect(context.destination);
+      context.addEventListener('statechange', syncMusicButton);
+      musicContext = context;
     } catch {
       music.volume = musicLevel;
     }
@@ -168,7 +176,6 @@ async function openInvitation() {
   if (cover.classList.contains('opening')) return;
   openButton.setAttribute('aria-expanded', 'true');
   cover.classList.add('opening');
-  playMusic();
 
   if (!reducedMotion.matches) {
     const exitAnimation = cover.getAnimations().find(animation => animation.animationName === 'cover-exit');
@@ -210,14 +217,20 @@ if (!location.hash || location.hash === '#cover') {
 openButton.addEventListener('click', openInvitation);
 musicToggle.hidden = false;
 musicToggle.addEventListener('click', () => {
-  if (music.paused) playMusic();
+  musicEnabled = !isMusicPlaying();
+  if (musicEnabled) playMusic();
   else music.pause();
+});
+document.addEventListener('click', event => {
+  if (!event.isTrusted || !musicEnabled || music.error || isMusicPlaying() || musicToggle.contains(event.target)) return;
+  playMusic();
 });
 music.addEventListener('play', syncMusicButton);
 music.addEventListener('pause', syncMusicButton);
 music.addEventListener('error', () => {
   musicToggle.hidden = true;
 });
+playMusic();
 
 form.addEventListener('change', updatePreferences);
 form.addEventListener('input', () => {

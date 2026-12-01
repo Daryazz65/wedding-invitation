@@ -11,7 +11,7 @@
   <link rel="icon" href="data:,">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="stylesheet" href="./styles.css?v=gallery">
-  <script src="./invitation.js?v=gallery" defer></script>
+  <script src="./invitation.js?v=autoplay" defer></script>
 </head>
 <body>
   <section class="cover" id="cover" aria-labelledby="cover-title">
@@ -231,10 +231,10 @@
       <span class="ornament" aria-hidden="true">✦</span>
       <p>С любовью,<br><span>Kristina <i>&amp;</i> Daniil</span></p>
     </footer>
-    <audio id="background-music" src="./assets/wedding-background.mp3" preload="none" loop></audio>
-    <button class="music-toggle" id="music-toggle" type="button" aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку" hidden>
-      <span aria-hidden="true">♪</span>
-    </button>
   </div>
+  <audio id="background-music" src="./assets/wedding-background.mp3" preload="none" loop></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку" hidden>
+    <span aria-hidden="true">♪</span>
+  </button>
 </body>
 </html>
