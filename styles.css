@@ -40,10 +40,8 @@ body { margin: 0; isolation: isolate; background: #292524; color: var(--ink); fo
 body::before {
   position: fixed;
   z-index: -1;
-  inset: -1.5rem;
-  background: linear-gradient(110deg, #1d1817a8, #2925244a, #1d1817bc), url("./assets/ceremony-hands-small.webp") center / cover;
-  filter: grayscale(1) blur(11px);
-  opacity: .63;
+  inset: 0;
+  background: #292524 url("./assets/ceremony-backdrop.webp") center / cover no-repeat;
   pointer-events: none;
   content: "";
 }
@@ -264,7 +262,7 @@ h3 { font-size: clamp(1.55rem, 4.1vw, 2.15rem); letter-spacing: -.045em; }
 }
 .photo-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.3; object-fit: cover; object-position: center 13%; }
 .gallery-link { display: block; overflow: hidden; border-radius: clamp(.45rem, 1.25vw, .95rem); background: #cab7ad; }
-.gallery-link img { filter: grayscale(1) contrast(1.08); transition: scale 400ms cubic-bezier(.2,.6,.3,1); }
+.gallery-link img { transition: scale 400ms cubic-bezier(.2,.6,.3,1); }
 @media (hover: hover) {
   .gallery-link:hover img { scale: 1.04; }
 }

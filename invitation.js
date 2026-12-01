@@ -107,26 +107,6 @@ function startCountdown() {
   update();
 }
 
-function watchSections() {
-  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      currentObserver.unobserve(entry.target);
-      if (reducedMotion.matches || entry.boundingClientRect.top < window.innerHeight * .42) continue;
-      entry.target.animate([
-        { opacity: .15, transform: 'translateY(17px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 540, easing: 'cubic-bezier(.22,.65,.3,1)' });
-    }
-  }, { rootMargin: '0px 0px -7% 0px' });
-
-  for (const element of invitation.querySelectorAll('.section-heading, .timeline li, .detail-grid article')) {
-    observer.observe(element);
-  }
-}
-
 async function openInvitation() {
   if (cover.classList.contains('opening')) return;
   openButton.setAttribute('aria-expanded', 'true');
@@ -142,7 +122,6 @@ async function openInvitation() {
   invitation.hidden = false;
   window.scrollTo({ top: 0, behavior: 'instant' });
   caption.focus({ preventScroll: true });
-  watchSections();
   startCountdown();
 }
 
@@ -167,7 +146,6 @@ if (!location.hash || location.hash === '#cover') {
   invitation.hidden = true;
 } else {
   cover.hidden = true;
-  watchSections();
   startCountdown();
 }
 
