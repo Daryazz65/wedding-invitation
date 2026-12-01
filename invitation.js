@@ -5,6 +5,8 @@ const cover = document.querySelector('#cover');
 const invitation = document.querySelector('#invitation');
 const openButton = document.querySelector('#open-invitation');
 const caption = document.querySelector('#photo-caption');
+const sceneCut = document.querySelector('.scene-cut');
+const scenePanel = sceneCut.querySelector('.scene-panel');
 const form = document.querySelector('#guest-form');
 const nameField = document.querySelector('#guest-name');
 const preferences = document.querySelector('#guest-preferences');
@@ -34,8 +36,10 @@ function setupGallery() {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    image.classList.remove('photo-ready');
     image.src = link.href;
     viewer.showModal();
+    image.decode().catch(() => {}).then(() => image.classList.add('photo-ready'));
   });
   viewer.querySelector('.gallery-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
@@ -107,6 +111,33 @@ function startCountdown() {
   update();
 }
 
+async function cutTo(changeScene) {
+  if (reducedMotion.matches || typeof scenePanel.animate !== 'function') {
+    changeScene();
+    return;
+  }
+
+  sceneCut.hidden = false;
+  const incoming = scenePanel.animate(
+    [{ transform: 'translateX(-104%)' }, { transform: 'translateX(0)' }],
+    { duration: 230, easing: 'cubic-bezier(.44,.03,.35,1)', fill: 'both' },
+  );
+  let outgoing;
+  try {
+    await incoming.finished.catch(() => {});
+    changeScene();
+    outgoing = scenePanel.animate(
+      [{ transform: 'translateX(0)' }, { transform: 'translateX(104%)' }],
+      { duration: 300, easing: 'cubic-bezier(.57,.03,.25,1)', fill: 'both' },
+    );
+    await outgoing.finished.catch(() => {});
+  } finally {
+    sceneCut.hidden = true;
+    incoming.cancel();
+    outgoing?.cancel();
+  }
+}
+
 async function openInvitation() {
   if (cover.classList.contains('opening')) return;
   openButton.setAttribute('aria-expanded', 'true');
@@ -118,11 +149,30 @@ async function openInvitation() {
     invitation.classList.add('invitation-entering');
   }
 
-  cover.hidden = true;
-  invitation.hidden = false;
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  caption.focus({ preventScroll: true });
-  startCountdown();
+  await cutTo(() => {
+    cover.hidden = true;
+    invitation.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    caption.focus({ preventScroll: true });
+    startCountdown();
+  });
+}
+
+function navigateToSection(event) {
+  const link = event.currentTarget;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  event.preventDefault();
+  if (!sceneCut.hidden) return;
+
+  cutTo(() => {
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const heading = section.querySelector('h2') || caption;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  });
 }
 
 function updatePreferences() {
@@ -150,6 +200,9 @@ if (!location.hash || location.hash === '#cover') {
 }
 
 openButton.addEventListener('click', openInvitation);
+for (const link of invitation.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener('click', navigateToSection);
+}
 musicToggle.hidden = false;
 musicToggle.addEventListener('click', () => {
   musicEnabled = !isMusicPlaying();

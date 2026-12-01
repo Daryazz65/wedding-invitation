@@ -189,7 +189,7 @@ h3 { font-size: clamp(1.55rem, 4.1vw, 2.15rem); letter-spacing: -.045em; }
   transition: opacity 180ms ease, transform 300ms ease;
 }
 .seal::before { position: absolute; inset: 13%; border: 1px solid #926039b8; border-radius: 49% 51% 50% 50%; box-shadow: 0 1px 1px #fff0bdaf, inset 0 0 1px #fff0bd90; content: ""; }
-.opening { animation: cover-exit 1120ms both; pointer-events: none; }
+.opening { animation: cover-exit 990ms both; pointer-events: none; }
 .opening .envelope { transform: rotate(0); }
 .opening .open-invitation { outline: none; }
 .opening .seal { animation: break-seal 420ms ease both; }
@@ -212,16 +212,30 @@ h3 { font-size: clamp(1.55rem, 4.1vw, 2.15rem); letter-spacing: -.045em; }
   to { transform: translateY(-8%); opacity: 1; }
 }
 @keyframes cover-exit {
-  0%, 72% { opacity: 1; }
-  100% { opacity: 0; }
+  0%, 75% { opacity: 1; }
+  100% { opacity: .94; }
 }
 @keyframes appear {
   from { opacity: 0; transform: translateY(1rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes reveal-photo {
-  from { opacity: .2; clip-path: inset(0 0 13% 0); transform: scale(1.035); }
+  from { opacity: .35; clip-path: inset(0 0 100% 0); transform: scale(1.07); }
   to { opacity: 1; clip-path: inset(0); transform: scale(1); }
+}
+
+.scene-cut {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+}
+.scene-panel {
+  position: absolute;
+  inset: 0;
+  border-inline: 1px solid #d5aa769f;
+  background: linear-gradient(110deg, #481222, #781d2b 68%, #8b3547);
+  box-shadow: 0 0 2.4rem #310d25a6;
 }
 
 #invitation {
@@ -277,7 +291,7 @@ body:has(.gallery-modal[open]) { overflow: hidden; }
   background: #291a1b;
   color: var(--light-ink);
 }
-.gallery-modal[open] { animation: gallery-open 260ms ease both; }
+.gallery-modal[open] { animation: gallery-open 280ms ease both; }
 .gallery-modal::backdrop { background: #160d0ee3; }
 .gallery-modal[open]::backdrop { animation: gallery-open 260ms ease both; }
 .gallery-view { display: grid; grid-template-rows: auto minmax(0, 1fr); }
@@ -295,7 +309,13 @@ body:has(.gallery-modal[open]) { overflow: hidden; }
 .gallery-toolbar button:focus-visible { outline-color: #fffaf0; outline-offset: 2px; }
 .gallery-stage { display: grid; place-items: center; height: min(82dvh, 48rem, calc(100dvh - 4.5rem)); overflow: hidden; background: #211415; }
 .gallery-stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; user-select: none; }
+.gallery-stage img:not(.photo-ready) { opacity: 0; }
+.gallery-stage img.photo-ready { animation: gallery-reveal 500ms cubic-bezier(.22,.6,.32,1) both; }
 @keyframes gallery-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gallery-reveal {
+  from { opacity: .22; transform: scale(1.055); }
+  to { opacity: 1; transform: scale(1); }
+}
 
 figcaption { display: grid; gap: .65rem; padding: .8rem 0 1.4rem; text-align: center; line-height: 1.14; }
 figcaption::before { width: min(100%, 21rem); height: clamp(3.75rem, 8vw, 6.4rem); margin: 0 auto .35rem; background: var(--floral) center / contain no-repeat; content: ""; }
@@ -304,9 +324,9 @@ figcaption time { display: block; color: var(--wine); font: 1.2rem var(--serif);
 figcaption time::before { display: block; width: 2rem; height: 1px; margin: .2rem auto .65rem; background: var(--accent); content: ""; }
 figcaption > span { color: var(--wine-dark); font: clamp(2.5rem, 5.6vw, 4.9rem)/1 var(--serif); letter-spacing: -.069em; text-wrap: balance; }
 figcaption small { color: var(--wine); font: clamp(1.55rem, 3vw, 2.1rem)/1.2 var(--script); }
-.invitation-entering .photo-card img { animation: reveal-photo 760ms cubic-bezier(.25,.55,.3,1) both; }
-.invitation-entering figcaption { animation: appear 620ms ease 210ms both; }
-.invitation-entering .navigation { animation: appear 400ms ease both; }
+.invitation-entering .photo-card img { animation: reveal-photo 780ms cubic-bezier(.23,.61,.32,1) 70ms both; }
+.invitation-entering figcaption { animation: appear 630ms ease 310ms both; }
+.invitation-entering .navigation { animation: appear 420ms ease 140ms both; }
 
 .section { width: min(100% - 2 * var(--page-gutter), 47rem); margin: 0 auto; padding: clamp(2.55rem, 6.8vw, 5.2rem) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
 .intro { border-top: 1px solid var(--rule); border-bottom: 0; text-align: center; }
